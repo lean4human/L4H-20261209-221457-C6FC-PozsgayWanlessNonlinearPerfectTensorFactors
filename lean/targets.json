@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-221457-C6FC-PozsgayWanlessNonlinearPerfectTensorFactors",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $X$ be a finite alphabet of size $D\\ge 2$ and let $A,B,C\\colon X^2\\to X^2$ be arbitrary functions. For each $(x,y,z)\\in X^3$, define\n$$\n(u,v)=A(x,y),\\qquad (p,w)=B(u,z),\\qquad (q,r)=C(v,w).\n$$\nForm the six-column array with rows $(x,y,z,p,q,r)$ indexed by all input triples. If it is an index-one orthogonal array of strength $3$, must the four-column graph of each of $A,B,C$ be an index-one orthogonal array of strength $2$?",
+          "title": "Perfect factors in nonlinear classical six-leg tensor decompositions (Pozsgay–Wanless)",
+          "value": "The implication would force every two-wire gate in such a decomposition to have orthogonal columns for every choice of two of its four input and output columns."
+        },
+        "zh": {
+          "statement": "设 $X$ 是大小为 $D\\ge 2$ 的有限字母表，$A,B,C\\colon X^2\\to X^2$ 为任意函数。对每个 $(x,y,z)\\in X^3$，定义\n$$\n(u,v)=A(x,y),\\qquad (p,w)=B(u,z),\\qquad (q,r)=C(v,w).\n$$\n对所有输入三元组各取一行 $(x,y,z,p,q,r)$，组成六列数组。若该数组为指数一、强度为 $3$ 的正交表，$A,B,C$ 各自的四列函数图是否都为指数一、强度为 $2$ 的正交表？",
+          "title": "Pozsgay–Wanless 关于非线性经典六腿完美张量的因子问题",
+          "value": "这一蕴含式刻画经典六腿完美张量的此类分解所需满足的条件，即每个双线路门的输入输出列任取两列都正交。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Balázs Pozsgay",
+          "Ian M. Wanless"
+        ],
+        "locator": "§5, p. 11, the paragraph ending “It is an open question whether this statement is true in the nonlinear case for k = 6.”",
+        "path": "README.md",
+        "prior_credit": "Pozsgay and Wanless establish the finite-field linear case in §5 and ask about the nonlinear classical case. The cited TrureTuring Lean theorem proves the implication for arbitrary functions on a finite alphabet.",
+        "revision": "d7fa63f68c8d271065b955bea3093fd738a92b6f",
+        "sha256": "5e62d00035ef8b820cc9b44569e8081bd29fac2fa4d9cb717c7d0138bd9167a3"
+      },
+      "state": "preparing",
+      "target_digest": "becbbf9549f80b57c4f184b9acdfee3836b799bc2b8f803a963031ae753c51cc"
+    }
+  }
 }
