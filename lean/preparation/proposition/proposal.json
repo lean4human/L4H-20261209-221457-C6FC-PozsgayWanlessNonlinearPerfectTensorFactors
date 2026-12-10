@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X$ be a finite alphabet of size $D\\ge 2$ and let $A,B,C\\colon X^2\\to X^2$ be arbitrary functions.",
+      "id": "alphabet-and-gates",
+      "lean_fragment": "∀ (x : Type u) [Fintype x] (a b c : x × x → x × x),\n    2 ≤ Fintype.card x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An index-one orthogonal array of strength $s$ is an array in which every choice of $s$ distinct columns contains each ordered $s$-tuple from $X^s$ in exactly one row.",
+      "id": "index-one-projections",
+      "lean_fragment": "∀ cols : Fin s → Fin c, Function.Injective cols →\n    Function.Bijective (fun t => fun i => rows t (cols i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n(u,v)=A(x,y),\\qquad (p,w)=B(u,z),\\qquad (q,r)=C(v,w).\n$$",
+      "id": "wire-order",
+      "lean_fragment": "let ab := a (t.1, t.2.1)\n  let pc := b (ab.1, t.2.2)\n  let qr := c (ab.2, pc.2)\n  (pc.1, qr.1, qr.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form the six-column array with rows $(x,y,z,p,q,r)$ indexed by all input triples. If it is an index-one orthogonal array of strength $3$",
+      "id": "six-column-premise",
+      "lean_fragment": "PozsgayWanlessTarget.IsIndexOneOA (PozsgayWanlessTarget.circuitGraph a b c) 3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a gate $F\\colon X^2\\to X^2$, its four-column graph has one row $(a,b,c,d)$ for each input $(a,b)$, where $(c,d)=F(a,b)$.",
+      "id": "four-column-gate-graphs",
+      "lean_fragment": "def PozsgayWanlessTarget.gateGraph {x : Type u} (f : x × x → x × x) (t : x × x) : Fin 4 → x :=\n  ![t.1, t.2, (f t).1, (f t).2]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must the four-column graph of each of $A,B,C$ be an index-one orthogonal array of strength $2$?",
+      "id": "factor-perfection-conclusion",
+      "lean_fragment": "PozsgayWanlessTarget.IsIndexOneOA (PozsgayWanlessTarget.gateGraph a) 2 ∧\n      PozsgayWanlessTarget.IsIndexOneOA (PozsgayWanlessTarget.gateGraph b) 2 ∧\n      PozsgayWanlessTarget.IsIndexOneOA (PozsgayWanlessTarget.gateGraph c) 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d7fa63f68c8d271065b955bea3093fd738a92b6f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the classical question as a universal implication from strength three for the circuit graph to strength two for each of three gate graphs, on every alphabet of size at least two.",
+      "credit": "Balázs Pozsgay and Ian M. Wanless proved the finite-field linear case and posed the nonlinear question in §5 of arXiv:2308.07042v3. The later classical proof is credited to the fixed TrureTuring declaration ClassicalPerfectTensorFactorization.result.",
+      "motivation": "The six-leg perfect-tensor condition constrains every projection onto three of the six external wires. The question asks what this forces on the two-wire functions inside a classical decomposition.",
+      "statement": "Let $X$ be a finite alphabet of size $D\\ge 2$ and let $A,B,C\\colon X^2\\to X^2$ be arbitrary functions. For each $(x,y,z)\\in X^3$, define\n$$\n(u,v)=A(x,y),\\qquad (p,w)=B(u,z),\\qquad (q,r)=C(v,w).\n$$\nForm the six-column array with rows $(x,y,z,p,q,r)$ indexed by all input triples. If it is an index-one orthogonal array of strength $3$, must the four-column graph of each of $A,B,C$ be an index-one orthogonal array of strength $2$?",
+      "title": "Perfect factors in nonlinear classical six-leg tensor decompositions (Pozsgay–Wanless)"
+    },
+    "zh": {
+      "contribution": "冻结命题量化所有至少含两个符号的有限字母表和三个任意双线路函数，将线路图的强度三条件写成推出三个门图各自强度二的蕴含式。",
+      "credit": "Balázs Pozsgay 和 Ian M. Wanless 在 arXiv:2308.07042v3 第 5 节证明有限域线性情形并提出非线性问题。经典情形的后续形式化证明归于固定的 TrureTuring 声明 ClassicalPerfectTensorFactorization.result。",
+      "motivation": "六腿完美张量的条件约束六条外部线路任取三条所得的投影。原题询问，这些投影条件对经典分解内部每个双线路门的函数图有何约束。",
+      "statement": "设 $X$ 是大小为 $D\\ge 2$ 的有限字母表，$A,B,C\\colon X^2\\to X^2$ 为任意函数。对每个 $(x,y,z)\\in X^3$，定义\n$$\n(u,v)=A(x,y),\\qquad (p,w)=B(u,z),\\qquad (q,r)=C(v,w).\n$$\n对所有输入三元组各取一行 $(x,y,z,p,q,r)$，组成六列数组。若该数组为指数一、强度为 $3$ 的正交表，$A,B,C$ 各自的四列函数图是否都为指数一、强度为 $2$ 的正交表？",
+      "title": "Pozsgay–Wanless 关于非线性经典六腿完美张量的因子问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-221457-C6FC-PozsgayWanlessNonlinearPerfectTensorFactors",
+  "review_scope": {
+    "boundary_cases": "The smallest permitted size is two. Section 6.1 excludes strength-three six-column arrays for sizes two and three. The more general fixed TrureTuring declaration also covers finite types outside the paper’s cardinality range.",
+    "correspondence": {
+      "conclusion": "The four-column graphs of the three given gates each have strength two and index one. This is the positive implication corresponding to the source question.",
+      "correspondence": "The circuit and gate row domains are respectively triples and pairs. Their vectors in Lean follow the paper’s input-then-output convention, and bijections for injective column selectors encode the orthogonal array conditions.",
+      "definitions": "Section 4, p. 8, defines orthogonal columns by unique occurrence of symbol tuples and uses input columns followed by output columns. Equation (4.2), p. 9, specifies the circuit and the four-column factor arrays.",
+      "hypotheses": "The alphabet has finite size D ≥ 2 as in §2, p. 3. The gates are arbitrary functions on symbol pairs as in §4, with the composite graph an orthogonal array of strength three and index one.",
+      "reviewer": "site-review-x55HVqeQ3gEH-Uz0UnCjlaChznorHCjEEKocO9uOyWA",
+      "scope": "The registered assertion concerns the classical six-leg ▷ decomposition of (4.2). The finite-field linear case is contained in the quantified class of gate functions.",
+      "source_statement": "In §5, p. 11, the paragraph adjoining (5.13) says that the linear factors of a perfect linear six-leg tensor in the ▷ decomposition are perfect, then asks whether the same statement holds in the nonlinear case for k = 6."
+    },
+    "dependencies": "The source dependencies are §2 for D ≥ 2, §4 for the classical map and orthogonal array conventions and for (4.2), and §5 for the implication and attribution. The target defines the four relevant Lean objects in its own file.",
+    "domains": "A finite symbol type represents the alphabet X, D is its cardinality, and the three gates are total endomaps of X². Rows and finite column selectors use the corresponding product types and Fin indices.",
+    "nonvacuity": "The three gates from §6.3, Example 3, yield a superregular composite over the field of five elements. By the source’s §4 array construction, the example supplies a strength-three premise at an admissible D.",
+    "preparer": "site-publication-d7fa63f68c8d271065b955bea3093fd738a92b6f",
+    "reviewer": "site-review-x55HVqeQ3gEH-Uz0UnCjlaChznorHCjEEKocO9uOyWA",
+    "source_sha256": "5e62d00035ef8b820cc9b44569e8081bd29fac2fa4d9cb717c7d0138bd9167a3",
+    "target_digest": "becbbf9549f80b57c4f184b9acdfee3836b799bc2b8f803a963031ae753c51cc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Balázs Pozsgay",
+      "Ian M. Wanless"
+    ],
+    "locator": "§5, p. 11, the paragraph ending “It is an open question whether this statement is true in the nonlinear case for k = 6.”",
+    "path": "README.md",
+    "prior_credit": "Pozsgay and Wanless establish the finite-field linear case in §5 and ask about the nonlinear classical case. The cited TrureTuring Lean theorem proves the implication for arbitrary functions on a finite alphabet.",
+    "revision": "d7fa63f68c8d271065b955bea3093fd738a92b6f",
+    "sha256": "5e62d00035ef8b820cc9b44569e8081bd29fac2fa4d9cb717c7d0138bd9167a3"
+  },
+  "source_digest": "5e62d00035ef8b820cc9b44569e8081bd29fac2fa4d9cb717c7d0138bd9167a3",
+  "sources": {
+    "README.md": {
+      "sha256": "5e62d00035ef8b820cc9b44569e8081bd29fac2fa4d9cb717c7d0138bd9167a3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u v\n\n/-- Every selection of distinct columns contains every tuple exactly once. With\n`|R| = |X|^s`, this is the source's strength-`s` orthogonal array with `D^s` rows. -/\ndef PozsgayWanlessTarget.IsIndexOneOA {r : Type v} {x : Type u} [Fintype r] [Fintype x] {c : ℕ}\n    (rows : r → Fin c → x) (s : ℕ) : Prop :=\n  ∀ cols : Fin s → Fin c, Function.Injective cols →\n    Function.Bijective (fun t => fun i => rows t (cols i))\n\n/-- The four columns are the two input and two output symbols of the gate. -/\ndef PozsgayWanlessTarget.gateGraph {x : Type u} (f : x × x → x × x) (t : x × x) : Fin 4 → x :=\n  ![t.1, t.2, (f t).1, (f t).2]\n\n/-- Apply the gates on wires `(1,2)`, `(1,3)`, and `(2,3)`, respectively. -/\ndef PozsgayWanlessTarget.circuit {x : Type u} (a b c : x × x → x × x) (t : x × x × x) : x × x × x :=\n  let ab := a (t.1, t.2.1)\n  let pc := b (ab.1, t.2.2)\n  let qr := c (ab.2, pc.2)\n  (pc.1, qr.1, qr.2)\n\n/-- The graph has columns `(x,y,z,p,q,r)` in the source's wire convention. -/\ndef PozsgayWanlessTarget.circuitGraph {x : Type u} (a b c : x × x → x × x)\n    (t : x × x × x) : Fin 6 → x :=\n  ![t.1, t.2.1, t.2.2, (PozsgayWanlessTarget.circuit a b c t).1,\n    (PozsgayWanlessTarget.circuit a b c t).2.1, (PozsgayWanlessTarget.circuit a b c t).2.2]\n\n/-- The positive assertion in §5 for the classical circuit of equation (4.2). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (x : Type u) [Fintype x] (a b c : x × x → x × x),\n    2 ≤ Fintype.card x →\n    PozsgayWanlessTarget.IsIndexOneOA (PozsgayWanlessTarget.circuitGraph a b c) 3 →\n      PozsgayWanlessTarget.IsIndexOneOA (PozsgayWanlessTarget.gateGraph a) 2 ∧\n      PozsgayWanlessTarget.IsIndexOneOA (PozsgayWanlessTarget.gateGraph b) 2 ∧\n      PozsgayWanlessTarget.IsIndexOneOA (PozsgayWanlessTarget.gateGraph c) 2\n",
+    "state": "preparing",
+    "target_digest": "becbbf9549f80b57c4f184b9acdfee3836b799bc2b8f803a963031ae753c51cc"
+  },
+  "target_id": "proposition"
+}

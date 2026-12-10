@@ -24,6 +24,30 @@
           "value": "这一蕴含式刻画经典六腿完美张量的此类分解所需满足的条件，即每个双线路门的输入输出列任取两列都正交。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest permitted size is two. Section 6.1 excludes strength-three six-column arrays for sizes two and three. The more general fixed TrureTuring declaration also covers finite types outside the paper’s cardinality range.",
+        "correspondence": {
+          "conclusion": "The four-column graphs of the three given gates each have strength two and index one. This is the positive implication corresponding to the source question.",
+          "correspondence": "The circuit and gate row domains are respectively triples and pairs. Their vectors in Lean follow the paper’s input-then-output convention, and bijections for injective column selectors encode the orthogonal array conditions.",
+          "definitions": "Section 4, p. 8, defines orthogonal columns by unique occurrence of symbol tuples and uses input columns followed by output columns. Equation (4.2), p. 9, specifies the circuit and the four-column factor arrays.",
+          "hypotheses": "The alphabet has finite size D ≥ 2 as in §2, p. 3. The gates are arbitrary functions on symbol pairs as in §4, with the composite graph an orthogonal array of strength three and index one.",
+          "reviewer": "site-review-x55HVqeQ3gEH-Uz0UnCjlaChznorHCjEEKocO9uOyWA",
+          "scope": "The registered assertion concerns the classical six-leg ▷ decomposition of (4.2). The finite-field linear case is contained in the quantified class of gate functions.",
+          "source_statement": "In §5, p. 11, the paragraph adjoining (5.13) says that the linear factors of a perfect linear six-leg tensor in the ▷ decomposition are perfect, then asks whether the same statement holds in the nonlinear case for k = 6."
+        },
+        "dependencies": "The source dependencies are §2 for D ≥ 2, §4 for the classical map and orthogonal array conventions and for (4.2), and §5 for the implication and attribution. The target defines the four relevant Lean objects in its own file.",
+        "domains": "A finite symbol type represents the alphabet X, D is its cardinality, and the three gates are total endomaps of X². Rows and finite column selectors use the corresponding product types and Fin indices.",
+        "evidence": {
+          "audit_sha256": "6c504e957d043913103cd4b8e471c93ec4731954364f1323189fc3c7c7fd3562",
+          "owner_pull_request": 1,
+          "proposal_sha256": "296f007c4d92e0406a525c691c800e0b4f114cb67adb7ffb2c0194d65b2e9280"
+        },
+        "nonvacuity": "The three gates from §6.3, Example 3, yield a superregular composite over the field of five elements. By the source’s §4 array construction, the example supplies a strength-three premise at an admissible D.",
+        "preparer": "site-publication-d7fa63f68c8d271065b955bea3093fd738a92b6f",
+        "reviewer": "site-review-x55HVqeQ3gEH-Uz0UnCjlaChznorHCjEEKocO9uOyWA",
+        "source_sha256": "5e62d00035ef8b820cc9b44569e8081bd29fac2fa4d9cb717c7d0138bd9167a3",
+        "target_digest": "becbbf9549f80b57c4f184b9acdfee3836b799bc2b8f803a963031ae753c51cc"
+      },
       "source": {
         "authors": [
           "Balázs Pozsgay",
@@ -35,7 +59,7 @@
         "revision": "d7fa63f68c8d271065b955bea3093fd738a92b6f",
         "sha256": "5e62d00035ef8b820cc9b44569e8081bd29fac2fa4d9cb717c7d0138bd9167a3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "becbbf9549f80b57c4f184b9acdfee3836b799bc2b8f803a963031ae753c51cc"
     }
   }

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bound includes D = 2 and excludes cardinalities zero and one. The statement covers alphabet sizes beyond finite field orders.",
+      "clause": "alphabet-and-gates",
+      "conclusion": "The conclusion must apply to each gate of every triple satisfying the circuit hypothesis at every allowed dimension.",
+      "definitions": "The finite type x encodes the alphabet X, its Fintype cardinality is D, and the product x × x encodes the domain and codomain of each gate.",
+      "dependencies": "Fintype supplies the alphabet cardinality and instances for the pair and triple row types. The finite-field setup in §4.1 supplies examples.",
+      "hypotheses": "The cardinality bound is exactly D ≥ 2 from §2. The classical functions of (4.2) may be arbitrary, so their types express the full domain of the nonlinear question.",
+      "nonvacuity": "The alphabet and gate binders admit finite fields viewed as finite sets. Example 3 on p. 13 gives a triple over five symbols satisfying the circuit premise.",
+      "quantifiers": "The universal binders range over every finite symbol type and every triple of total functions on pairs of its symbols.",
+      "scope_and_credit": "Pozsgay and Wanless fix the local dimension in §2 and use classical functions in §4. TrureTuring proves the arbitrary-function implication.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two uses have strength three in six columns and strength two in four columns, so both admit distinct-column selections.",
+      "clause": "index-one-projections",
+      "conclusion": "Surjectivity says each ordered tuple occurs and injectivity says it occurs in exactly one indexed row.",
+      "definitions": "Fin s indexes coordinates of an ordered tuple. An injective map from Fin s to Fin c enumerates a subset of s distinct columns. A change of enumeration permutes tuple coordinates and preserves bijectivity.",
+      "dependencies": "The definition uses bijectivity into Fin s → x, the type of ordered s-tuples. With row types x cubed and x squared the row counts are D³ and D².",
+      "hypotheses": "Injectivity of the selector encodes the distinct-column requirement. Row counts are fixed by the graph row types in the two uses of this definition.",
+      "nonvacuity": "The input columns alone project bijectively for both sorts of graph. Including mixed and output-only selections adds substantive requirements.",
+      "quantifiers": "For every injective selector of s columns and every target tuple, bijectivity gives a unique row with that tuple.",
+      "scope_and_credit": "The orthogonality criterion comes from §4, p. 8. Lean names the multiplicity-one convention and uses ordered selectors for the paper’s column subsets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The functions accept all input pairs, including repeated input symbols. The identity action on the unselected wire is implemented by retaining that wire’s value.",
+      "clause": "wire-order",
+      "conclusion": "The resulting function is the three-wire map with output (p,q,r) used in the premise of the factor implication.",
+      "definitions": "ab is the pair (u,v), pc is (p,w), and qr is (q,r). Returning (pc.1, qr.1, qr.2) places p, q, r on wires 1, 2, 3.",
+      "dependencies": "The expressions use the projections of Lean’s right-associated triple x × (x × x) and the two coordinates of each gate output.",
+      "hypotheses": "All three gates use the same alphabet. Formula (4.2) applies A on wires 1 and 2 first, B on 1 and 3 next, and C on 2 and 3 last.",
+      "nonvacuity": "Every input triple gives a circuit output. The gates given in Example 3, p. 13, have the specified product order and yield a perfect circuit.",
+      "quantifiers": "The three let-bindings determine the intermediate and final symbols for every input triple and every given triple of gates.",
+      "scope_and_credit": "This is the ▷ order in Pozsgay and Wanless’s (4.2), p. 9. Their reflected decomposition is discussed separately on p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Section 6.1, p. 12, gives the absence of these six-column arrays for D = 2 and 3. The universal conditional accounts for those dimensions through its antecedent.",
+      "clause": "six-column-premise",
+      "conclusion": "The strength-three graph condition is the antecedent of the requirement that all three gate graphs have strength two.",
+      "definitions": "The vector in circuitGraph stores the three input coordinates followed by the three output coordinates of circuit, so the row order is (x,y,z,p,q,r).",
+      "dependencies": "The premise uses the six-column, triple-indexed circuitGraph and the bijective projection criterion from IsIndexOneOA.",
+      "hypotheses": "The graph must be an index-one OA of strength three. In particular, bijectivity on the three output columns gives bijectivity of the circuit map in the classical-state convention of §4.",
+      "nonvacuity": "Section 6.3, Examples 2 and 3, supplies decomposable perfect circuits over five symbols, so a circuit can meet the strength-three premise.",
+      "quantifiers": "There is one indexed row for each element of x cubed. The premise ranges over all choices of three distinct columns and all symbol triples.",
+      "scope_and_credit": "The row convention and classical perfection condition are in §4, p. 8. The direction follows the nonlinear question in §5, p. 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even at D = 2 the graph has four columns and four indexed rows, and the condition still tests every two-column selection.",
+      "clause": "four-column-gate-graphs",
+      "conclusion": "Applied to a gate graph, strength two is bijectivity on every two-column projection, including mixed input-output pairs and the pair of output columns.",
+      "definitions": "The first two entries of the four-vector are the coordinates of t and the last two are the coordinates of f t, in the order used in the frozen prose.",
+      "dependencies": "The product row type supplies inputs, and the Fin 4 vector order matches the input-output convention established after (4.1).",
+      "hypotheses": "The graph can be defined for every total two-wire function. It has D² indexed rows regardless of which output pairs are repeated.",
+      "nonvacuity": "The input-pair projection is always bijective. Constant gates at D ≥ 2 fail the output-pair projection, while the gates in Example 3 meet all two-column conditions.",
+      "quantifiers": "For each of the three given gates, the row domain is the whole set of ordered input pairs.",
+      "scope_and_credit": "The gate arrays of size D² by four and strength two are described after (4.2), §4, p. 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimensions in which the circuit premise is impossible are handled by implication. The same strength-two requirement applies to each gate whenever the premise holds.",
+      "clause": "factor-perfection-conclusion",
+      "conclusion": "The positive assertion says that the perfect six-leg composite forces each of its three factors to be perfect.",
+      "definitions": "A perfect factor is represented by a strength-two index-one OA on the two input and two output columns of its gate graph.",
+      "dependencies": "The three conjuncts use the shared IsIndexOneOA definition and the three instantiations of gateGraph. The upstream claim supplies precisely these conjuncts after the same graph premise.",
+      "hypotheses": "After assuming D ≥ 2 and strength three for the composite graph in the specified order, all three conjuncts are obligations.",
+      "nonvacuity": "The paper gives a strength-three decomposable example at D = 5, for which the conjunction refers to three actual gate graphs.",
+      "quantifiers": "The right-associated conjunction covers all three gates of the given decomposition. The outer universal binders already range over every possible decomposition triple.",
+      "scope_and_credit": "Pozsgay and Wanless establish the linear implication in §5 and explicitly pose its nonlinear extension. The fixed TrureTuring result proves the classical extension.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "296f007c4d92e0406a525c691c800e0b4f114cb67adb7ffb2c0194d65b2e9280",
+  "repository": "lean4human/L4H-20261209-221457-C6FC-PozsgayWanlessNonlinearPerfectTensorFactors",
+  "reviewer_operation": "site-review-x55HVqeQ3gEH-Uz0UnCjlaChznorHCjEEKocO9uOyWA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and definitions account for the complete classical question at §5, p. 11: the finite alphabet with D ≥ 2, arbitrary functions on symbol pairs, the ordered three-gate circuit of (4.2), the input-output arrays, the strength-three composite premise, and strength two for all three factors. The bijective projection criterion encodes both occurrence and uniqueness of each symbol tuple. The separate questions about constructing decompositions at small local dimension, qubit AME decompositions and selected bipartitions appear in §8, p. 16.",
+  "source_digest": "5e62d00035ef8b820cc9b44569e8081bd29fac2fa4d9cb717c7d0138bd9167a3",
+  "target_id": "proposition"
+}
